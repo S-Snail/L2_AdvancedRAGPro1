@@ -1,6 +1,15 @@
 """
-    Post-Retrieval后检索优化
-    1、重排序 --- 使用模型进行重排序
+    4、Post-Retrieval后检索优化
+
+    与检索前处理相对应，这是在`完成检索后`对检索出的相关知识块做必要补充处理的阶段。
+
+    比如：
+        对检索的结果借助更专业的排序模型与算法进行`重排序` 或者 `过滤`掉一些不符合条件的知识块等，使得最需要、最合规的知识块处于上
+    下文的最前端，这有助于提高大模型的输出质量。
+
+
+    4.1、重排序 --- 使用模型进行重排序
+
 """
 from langchain_core.documents import Document
 from sqlalchemy.testing.suite.test_reflection import metadata
