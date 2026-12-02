@@ -1,8 +1,30 @@
 """
-    Post-Retrieval后检索优化
-    2、重排序 --- RAG-Fusion - 使用算法进行重排序
-    RAG-Fusion是一种搜索方法，通过使用多重查询生成和倒数排名融合（Reciprocal Rank Fusion）对搜索结果进行重新排序。
+    4、Post-Retrieval后检索优化
+
+    4.2、重排序 --- RAG-Fusion - 使用算法进行重排序
+
+    RAG-Fusion-痛点分析：
+        在多个查询检索后，会检索到大量的上下文，但并非所有上下文都与问题相关，有的不相关文档可能出现在文档前面，影响答案生成的准确性。
+
+    RAG-Fusion-基本思路：
+        RAG-Fusion是一种搜索方法，通过使用多重查询生成和倒数排名融合（Reciprocal Rank Fusion）对搜索结果进行重新排序。
     在Multi Query的基础上，对其检索结果进行重新排序(即reranking)后 输出Top-K个最相关文档，最后将这top-k个文档喂给LLM并生成最终的答案。
+
+    Reciprocal Rank Fusion（倒数排名融合，RRF）：
+        将多个不同检索的排名列表合并，公式如下：
+        见RRF.png
+        关键参数：
+            - N：参与融合的检索列表数量（例如BM25和向量检索，则N=2；multi−query生成了3个问题，则N=3
+            - rank_i(d)：文档d在第i个检索系统中的排名（从1开始计数）
+            - k：平滑常数，通常设置为 60
+
+        sample：
+            见RRF_Simple.png
+            结论：
+                文档A 在两个系统中都排名很高（第2和第1），所以它成为了第1名。
+                文档D 在一个系统中是第1名，但在另一个系统中是第4名，综合后成为第2名。
+                文档B和文档C排名相对靠后。
+
 """
 from langchain_chroma import Chroma
 from langchain_core.load import dumps, loads
