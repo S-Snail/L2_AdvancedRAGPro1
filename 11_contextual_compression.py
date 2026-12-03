@@ -1,5 +1,17 @@
 """
-   # Post-Retrieval后检索-上下文压缩：目的是在检索文档后，对检索到的文档进行压缩，以减少无关信息，提高查询结果的相关性和质量
+   # 4、Post-Retrieval后检索-上下文压缩 和 过滤
+
+    上下文压缩和过滤-痛点分析：
+
+        我们划分文档块的时候，通常不知道用户的查询，这意味着，与查询最相关的信息可能隐藏在一个包含大量不相关文本的文档中，这样输入给LLM，可
+    能会导致更昂贵的LLM调用和较差的响应。
+
+    上下文压缩和过滤-基本思路：
+
+        使用给定查询的上下文来压缩它们，以便只返回相关信息，而不是立即按原样返回检索到的文档。
+    见：contextual_compression.png
+
+   目的是在检索文档后，对检索到的文档进行压缩，以减少无关信息，提高查询结果的相关性和质量
 """
 from langchain_chroma import Chroma
 from langchain_classic.retrievers import ContextualCompressionRetriever
